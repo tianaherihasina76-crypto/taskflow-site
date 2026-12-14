@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskFlow — Gestion de tâches</title>
+    <meta
+      name="description"
+      content="Une application simple et rapide pour organiser vos tâches au quotidien."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236366f1'/><path d='M28 52l14 14 30-32' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+    />
+    <script>
+      // Applique le thème avant le rendu pour éviter un flash.
+      try {
+        var saved = localStorage.getItem('taskflow.theme.v1');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">✓</span>
+          <div>
+            <h1>TaskFlow</h1>
+            <p class="brand-sub">Organisez votre journée, une tâche à la fois.</p>
+          </div>
+        </div>
+        <button
+          id="themeToggle"
+          class="icon-btn theme-toggle"
+          type="button"
+          aria-label="Changer de thème"
+        ></button>
+      </header>
+
+      <main>
+        <section class="composer card" aria-label="Ajouter une tâche">
+          <form id="addForm" novalidate>
+            <input
+              id="newTask"
+              class="composer-input"
+              type="text"
+              placeholder="Que devez-vous faire ?"
+              autocomplete="off"
+              maxlength="200"
+              aria-label="Titre de la tâche"
+            />
+            <div class="composer-row">
+              <label class="field">
+                <span class="field-label">Priorité</span>
+                <select id="newPriority" aria-label="Priorité">
+                  <option value="high">Haute</option>
+                  <option value="normal" selected>Normale</option>
+                  <option value="low">Basse</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">Échéance</span>
+                <input id="newDue" type="date" aria-label="Date d'échéance" />
+              </label>
+              <button class="btn-primary" type="submit">Ajouter</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="toolbar" aria-label="Filtrer et rechercher">
+          <div class="filters" role="group" aria-label="Filtrer les tâches">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">
+              Toutes <span class="chip-count" data-count="all">0</span>
+            </button>
+            <button class="chip" type="button" data-filter="active" aria-pressed="false">
+              À faire <span class="chip-count" data-count="active">0</span>
+            </button>
+            <button class="chip" type="button" data-filter="completed" aria-pressed="false">
+              Terminées <span class="chip-count" data-count="completed">0</span>
+            </button>
+          </div>
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Rechercher…  ( / )"
+            aria-label="Rechercher une tâche"
+          />
+        </section>
+
+        <section class="progress card" aria-label="Progression">
+          <div class="progress-head">
+            <span id="statsText" class="progress-label">Aucune tâche</span>
+            <span id="statsPct" class="progress-pct">0 %</span>
+          </div>
+          <div
+            class="bar"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label="Tâches terminées"
+          >
+            <div id="barFill" class="bar-fill"></div>
+          </div>
+        </section>
+
+        <div id="emptyState" class="empty" hidden>
+          <div class="empty-icon" aria-hidden="true">🗒️</div>
+          <p id="emptyText">Aucune tâche pour le moment.</p>
+        </div>
+
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+        <footer class="app-footer">
+          <span id="remaining">0 tâche restante</span>
+          <button id="clearCompleted" class="link-btn" type="button" disabled>Supprimer les terminées</button>
+        </footer>
+      </main>
+
+      <p class="hint">Vos tâches sont enregistrées localement dans ce navigateur.</p>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
